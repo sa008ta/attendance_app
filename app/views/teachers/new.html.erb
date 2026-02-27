@@ -1,0 +1,34 @@
+<h1>教師用新規登録</h1>
+
+<%= form_with model: @teacher, local: true do |f| %>
+  <div>
+    <%= f.label :name, "名前" %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :teacher_number, "ユーザーID" %>
+    <%= f.text_field :teacher_number %>
+  </div>
+
+  <div>
+    <%= f.label :password, "パスワード" %>
+    <%= f.password_field :password %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password_confirmation, "パスワード（確認）" %>
+    <%= f.password_field :password_confirmation %>
+    <% if @teacher.errors[:password_confirmation].any? %>
+      <div style="color: red; font-size: 0.9em;">
+        <%= @teacher.errors[:password_confirmation].join(", ") %>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= f.submit "登録" %>
+  </div>
+
+  <%= link_to "ログインはこちら", new_teachers_session_path %>
+<% end %>

@@ -1,0 +1,22 @@
+<h1>教師用ログイン</h1>
+
+<%= form_with url: teachers_session_index_path, local: true, data: { turbo: false } do |f| %>
+
+  <div class="field">
+		<%= f.label :teacher_number, "ユーザーID" %>
+		<%= f.text_field :teacher_number %>
+  </div>
+
+  <div class="field">
+		<%= f.label :password, "パスワード" %>
+		<%= f.password_field :password %>
+  </div>
+
+  <div>
+		<%= f.submit "ログイン" %>
+  </div>
+
+  <%= link_to "新規登録はこちら", new_teacher_path %>
+
+<% end %>
+
